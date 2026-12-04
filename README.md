@@ -19,14 +19,30 @@ Browse the output of the Linux `tree` command directly inside Vim, using native 
 
 ## Installation
 
-### Native Vim package manager
+### Using vim-plug (Recommended)
+
+Add the following line to your `~/.vimrc`:
+
+```vim
+Plug 'shyjun/vim-tree-browse'
+```
+
+Open Vim and execute:
+
+```vim
+:PlugInstall
+```
+
+That's it! The plugin is installed and ready to use.
+
+### Using Vim's native package manager
 
 Clone the repository:
 
 ```bash
 mkdir -p ~/.vim/pack/plugins/start
 
-git clone https://github.com/YOUR_USERNAME/vim-tree-browse.git \
+git clone https://github.com/shyjun/vim-tree-browse.git \
     ~/.vim/pack/plugins/start/vim-tree-browse
 ```
 
@@ -39,6 +55,8 @@ Copy `plugin/tree_browse.vim` into:
 ```text
 ~/.vim/plugin/tree_browse.vim
 ```
+
+Restart Vim.
 
 ## Usage
 
