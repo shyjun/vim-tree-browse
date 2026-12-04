@@ -1,0 +1,101 @@
+
+*tree-browse.txt*    Interactive tree browser for Vim
+
+==============================================================================
+CONTENTS                                      *tree-browse-contents*
+
+    1. Introduction ........................ |tree-browse-intro|
+    2. Commands ............................ |tree-browse-commands|
+    3. Navigation .......................... |tree-browse-navigation|
+    4. Configuration ....................... |tree-browse-config|
+    5. Limitations ......................... |tree-browse-limitations|
+
+==============================================================================
+1. INTRODUCTION                                  *tree-browse-intro*
+
+vim-tree-browse allows you to interactively navigate the output of the Linux
+tree command directly inside Vim.
+
+Open a tree output file and execute:
+
+    :TreeBrowseView
+
+The tree opens in a vertical split.
+
+The original buffer is never modified.
+
+The browser uses native Vim folds for expanding and collapsing directories.
+
+==============================================================================
+2. COMMANDS                                      *tree-browse-commands*
+
+                                                *TreeBrowseView*
+:TreeBrowseView
+
+    Open the interactive tree browser using the current buffer.
+
+                                                *TreeBrowseClose*
+:TreeBrowseClose
+
+    Close the browser window.
+
+You can also press |q| inside the browser.
+
+==============================================================================
+3. NAVIGATION                                    *tree-browse-navigation*
+
+The browser provides the following buffer-local mappings:
+
+    <Space>     Toggle directory expansion/collapse
+    l           Expand directory or enter first child
+    h           Collapse directory or move to parent
+    <Right>     Same as l
+    <Left>      Same as h
+    j           Move down
+    k           Move up
+
+Native Vim folding commands are also available:
+
+    za          Toggle fold
+    zR          Open all folds
+    zM          Close all folds
+
+Other standard Vim navigation commands:
+
+    gg          First line
+    G           Last visible line
+    q           Close browser
+
+==============================================================================
+4. CONFIGURATION                                 *tree-browse-config*
+
+The initial fold level can be configured using:
+
+    let g:tree_browse_initial_foldlevel = 99
+
+Default: 99
+
+A value of 99 opens all directories initially.
+
+A value of 0 collapses all directories initially.
+
+==============================================================================
+5. LIMITATIONS                                  *tree-browse-limitations*
+
+Currently supports standard Unicode output from the Linux tree command.
+
+For example:
+
+    tree > directory-tree.txt
+
+For better identification of empty directories:
+
+    tree -F > directory-tree.txt
+
+The plugin does not scan the filesystem. It only parses the contents of the
+current buffer.
+
+ASCII-only tree output is not currently supported.
+
+==============================================================================
+vim-tree-browse                                      *tree-browse*
