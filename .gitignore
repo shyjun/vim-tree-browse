@@ -1,0 +1,12 @@
+
+# Vim swap and backup files
+*.swp
+*.swo
+*.swn
+*~
+
+# OS files
+.DS_Store
+
+# Generated Vim help tags
+doc/tags
